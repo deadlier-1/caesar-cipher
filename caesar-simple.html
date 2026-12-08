@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input id="msg" value="Hello">
+  <button onclick="encrypt()">Encrypt</button>
+  <p id="out"></p>
+
+  <script>
+    function encrypt() {
+      var text = document.getElementById("msg").value;
+      var result = "";
+      for (var i = 0; i < text.length; i++) {
+        var code = text.charCodeAt(i);
+        if (code >= 65 && code <= 90) {
+          result += String.fromCharCode((code - 65 + 3) % 26 + 65);
+        } else if (code >= 97 && code <= 122) {
+          result += String.fromCharCode((code - 97 + 3) % 26 + 97);
+        } else {
+          result += text[i];
+        }
+      }
+      document.getElementById("out").textContent = result;
+    }
+  </script>
+</body>
+</html>
